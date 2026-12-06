@@ -43,7 +43,7 @@ export const en: SiteContent = {
       { label: "Partner inquiry", href: "mailto:partners@monakes.com" },
     ],
     strip: [
-      "DEPLOYED ON YOUR INFRASTRUCTURE",
+      "RUNS ONLINE OR ON YOUR INFRASTRUCTURE",
       "COMPLETE RECORD IN 48 HOURS",
       "EVERY SCORE TIED TO ITS SOURCE CLAUSE",
       "PARALLEL RUN — NOTHING CHANGES",
@@ -179,10 +179,10 @@ export const en: SiteContent = {
 
   security: {
     label: "§06 — WHERE THE DATA LIVES",
-    heading: "We do not hold your tender data. Anywhere.",
+    heading: "You choose where your data lives, and which model reads it.",
     paras: [
-      "Monakes deploys on your own controlled environment — in-country sovereign cloud, government private cloud, on-premise, or hybrid. There is no Monakes-operated data store. Tender records, evaluation data, and institutional information never enter infrastructure we control.",
-      "This is not a deployment option added to satisfy a procurement checklist. It is the architecture, and it is why the platform deploys in jurisdictions with strict residency requirements without redesign.",
+      "Run Monakes online for speed and zero setup, or deploy it inside your own environment when the work demands it.",
+      "Either way, you choose the AI provider — your own OpenAI or Anthropic key, an in-region model, or a fully self-hosted one — and your data goes nowhere you didn't configure. Sovereign, on-premise, and air-gapped deployments are available for the most sensitive work.",
     ],
     blocks: [
       {
@@ -223,7 +223,7 @@ export const en: SiteContent = {
       },
       {
         name: "Sofiene Chouchine",
-        role: "DEPLOYMENT ENGINEER",
+        role: "PLATFORM & INFRASTRUCTURE",
         bio:
           "Veteran of Qatar’s TASMU national digital transformation programme. Designed the infrastructure architecture from inside a sovereign regulatory environment rather than from outside it.",
       },
