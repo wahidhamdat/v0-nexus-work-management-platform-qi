@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { arabicVars } from "@/lib/fonts/arabic"
+import { JS_FLAG } from "@/lib/fonts/flag"
 import "../globals.css"
-import { OpenReplay } from "@/components/openreplay"
 
-const TITLE = "موناكس — حماية القرار"
+const TITLE = "مُناكس — تقييم عطاءات يُنتج سجلاً قابلاً للدفاع عنه"
 const DESCRIPTION =
-  "موناكس شركة لحماية القرار. سجلات قرار مختومة ومتحقَّق منها خصومياً وفق معيار حماية القرار (DPS-1) — معاصرة لحظة إنشائها، ومُسندة إلى بندها، وقابلة للتحقق مستقلاً عنا."
+  "تمنح مُناكس الحكومات والمؤسسات الكبرى تقييماً للعطاءات مدعوماً بالذكاء الاصطناعي يُنتج سجلاً كاملاً متزامناً مع الحدث: كل درجة مختومة زمنياً لحظة إنشائها، ومنسوبة إلى مُقيّمها، ومحصّنة ضد التعديل الرجعي، ومُسندة إلى البند الذي استُخلصت منه."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://monakes.com/"),
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B0D10",
+  themeColor: "#8A1538",
   colorScheme: "light",
 }
 
@@ -36,9 +36,9 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
   return (
     <html lang="ar" dir="rtl" className={arabicVars}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
-        <OpenReplay />
       </head>
       <body>
         {children}

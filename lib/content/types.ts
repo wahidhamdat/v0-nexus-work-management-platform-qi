@@ -5,161 +5,110 @@ export interface Link {
   href: string
 }
 
-/** A cited authority, rendered as a stamped card. Never prose. */
-export interface Exhibit {
-  /** "Exhibit B" — translated. */
-  tag: string
-  /** "ICC · 2020" — stays Latin. */
-  ref: string
-  title: string
-  /** The holding, compressed to one mono line. */
-  note: string
+export interface Figure {
+  value: string
+  label: string
+}
+
+export interface Source {
+  label: string
   href: string
-  /** Latin refs are isolated LTR on the Arabic page. */
-  latinRef?: boolean
 }
 
-/** A collapsed row: title always visible, body only for the diligence reader. */
-export interface Clause {
-  /** "2.1" — omitted on rows that carry a name instead of a numeral. */
-  num?: string
-  title: string
-  body: string
-  /** Optional stamped chip beside the title. */
-  flag?: string
-}
-
-export interface ChainLink {
-  num: string
-  title: string
-  body: string
-}
-
-/**
- * A number set as a monument. `numeral` is a template whose {0}, {1} slots are
- * filled by `counts` in order, each counting up on intersection.
- */
-export interface Monument {
-  counts: number[]
-  numeral: string
-  unit?: string
-  label: string
-}
-
-/** Depth demoted behind a disclosure — the prompt's "read the memorandum". */
-export interface Memo {
-  label: string
-  paras: string[]
-}
-
-export interface Person {
+export interface Entry {
   name: string
   role: string
   bio: string
 }
 
-export interface SectionHead {
-  /** "§01" — always Latin, never translated. */
-  num: string
-  kicker: string
-  /** Appended to the kicker in mono, e.g. "· DPS-1". */
-  suffix?: string
-  verdict: string
-  support?: string
+export interface Item {
+  title: string
+  body: string
+}
+
+export interface Column {
+  title: string
+  body: string
+  cta: Link
 }
 
 export interface SiteContent {
   locale: Locale
   dir: "ltr" | "rtl"
-  skip: string
-  /** The one action on the entire site. */
-  cta: Link
-
-  rail: {
-    title: string
-    /** Case-file index, in scroll order. Numerals stay Latin. */
-    entries: { id: string; num: string; label: string }[]
-  }
-
+  /** Section labels the audit spine logs, in scroll order. Always Latin. */
+  spine: { id: string; label: string }[]
   nav: {
     brand: string
     links: Link[]
+    cta: Link
     menu: string
     altLang: Link
   }
-
+  skip: string
   hero: {
-    badge: string
-    city: string
-    headline: string
-    sub: string
-    standardLine: string
-    rope: string
-    exhibitA: string
+    eyebrow: string
+    headline: string[]
+    lede: string
+    ctas: Link[]
+    strip: string[]
   }
-
-  thesis: SectionHead & {
-    exhibits: Exhibit[]
-    memo: Memo
+  thesis: {
+    label: string
+    heading: string
+    paras: string[]
+    /** Split so the case name can be italicised. */
+    gestmin: { before: string; cite: string; after: string }
+    emphasis: string
+    close: string
+    sources: Source[]
   }
-
-  standard: SectionHead & {
-    degrees: { key: string; label?: string }[]
-    /** Readouts keyed by degree, plus `def` at rest. */
-    readouts: Record<string, string>
-    clauses: Clause[]
+  exposure: {
+    label: string
+    heading: string
+    figures: Figure[]
+    body: string
+    quote: { label: string; text: string; after: string; emphasis: string }
+    sources: Source[]
   }
-
-  interval: SectionHead & {
-    memo: Memo
+  mechanism: {
+    label: string
+    heading: string
+    paras: string[]
+    emphasis: string
+    figures: Figure[]
   }
-
-  method: SectionHead & {
-    chainLabel: string
-    links: ChainLink[]
+  architecture: {
+    label: string
+    heading: string
+    paras: string[]
+    pillars: Item[]
+    closing: string
   }
-
-  applications: SectionHead & {
-    monuments: Monument[]
-    items: Clause[]
+  workflow: {
+    label: string
+    steps: Item[]
   }
-
-  security: SectionHead & {
-    chips: string[]
-    confidentiality: string
-    memo: Memo
+  security: {
+    label: string
+    heading: string
+    paras: string[]
+    blocks: Item[]
   }
-
-  engagement: SectionHead & {
-    monuments: Monument[]
-    rope: string
-  }
-
-  briefing: {
-    title: string
+  team: {
+    label: string
+    heading: string
     intro: string
-    fields: { name: string; email: string; phone: string; company: string; note: string }
-    optional: string
-    submit: string
-    sending: string
-    success: { title: string; body: string }
-    error: string
-    fallback: string
-    fallbackHref: string
+    people: Entry[]
+    advisory: string
   }
-
-  firm: SectionHead & {
-    people: Person[]
-    stamps: string[]
+  contact: {
+    label: string
+    columns: Column[]
   }
-
-  seal: {
-    sealed: string
-    endOfRecord: string
-    hashTitle: string
-    closed: string
-    legal: string
+  footer: {
+    entity: string
     address: string
+    status: string
     email: string
     rights: string
   }
