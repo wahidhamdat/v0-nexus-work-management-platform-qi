@@ -1,9 +1,8 @@
-import type { SiteContent } from "@/lib/content/types"
-
 /**
- * Every interaction on this page is imperative DOM work: reveal on scroll,
- * append to the spine, toggle the menu. Doing it in one inline script keeps the
- * page free of client components, so nothing has to hydrate before it responds.
+ * Every interaction on the page is imperative DOM work: reveal on scroll, mark
+ * the current section, open the menu, switch the theme. One inline script keeps
+ * the page free of client components, so nothing has to hydrate before it
+ * responds. The theme's initial value is set earlier, in the head.
  */
 const SCRIPT = `(function(){
   var d=document, reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,27 +30,30 @@ const SCRIPT = `(function(){
     sweep();
   }
 
-  // --- audit spine ---
-  var spine=d.querySelector(".spine"), log=spine&&spine.querySelector("ol");
-  if(spine&&log&&!reduced&&matchMedia("(min-width: 1280px)").matches&&"IntersectionObserver" in window){
-    var marks=JSON.parse(spine.getAttribute("data-spine")||"[]"), seen={};
-    var pad=function(n){return n<10?"0"+n:""+n;};
+  // --- current section: drives both the nav underline and the rail ---
+  var marks=[].slice.call(d.querySelectorAll(".nav__link,[data-rail]"));
+  if(marks.length&&"IntersectionObserver" in window){
+    var mark=function(id){
+      for(var i=0;i<marks.length;i++){
+        var href=marks[i].getAttribute("href");
+        if(href==="#"+id)marks[i].setAttribute("aria-current","true");
+        else marks[i].removeAttribute("aria-current");
+      }
+    };
     var io=new IntersectionObserver(function(entries){
-      entries.filter(function(e){return e.isIntersecting;})
-        .sort(function(a,b){return a.target.compareDocumentPosition(b.target)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1;})
-        .forEach(function(e){
-          var id=e.target.id; if(seen[id])return; seen[id]=1;
-          var mark=marks.filter(function(m){return m.id===id;})[0]; if(!mark)return;
-          var t=new Date(), li=d.createElement("li");
-          li.innerHTML='<span class="spine__time">'+pad(t.getHours())+":"+pad(t.getMinutes())+":"+pad(t.getSeconds())+
-            '</span> ENTERED<span class="spine__label"><span class="spine__tick">\\u25AA</span> '+mark.label+"</span>";
-          log.appendChild(li);
-        });
-    },{rootMargin:"-30% 0px -60% 0px"});
-    marks.forEach(function(m){var el=d.getElementById(m.id); if(el)io.observe(el);});
+      for(var i=0;i<entries.length;i++)if(entries[i].isIntersecting)mark(entries[i].target.id);
+    },{rootMargin:"-45% 0px -50% 0px"});
+    var seen={};
+    marks.forEach(function(a){
+      var id=(a.getAttribute("href")||"").slice(1);
+      if(!id||seen[id])return;
+      seen[id]=1;
+      var el=d.getElementById(id);
+      if(el)io.observe(el);
+    });
   }
 
-  // --- nav: menu toggle and active section ---
+  // --- menu ---
   var toggle=d.querySelector(".nav__toggle"), panel=d.getElementById("nav-panel");
   if(toggle&&panel){
     toggle.addEventListener("click",function(){
@@ -63,21 +65,21 @@ const SCRIPT = `(function(){
       if(e.target.tagName==="A"){toggle.setAttribute("aria-expanded","false");panel.hidden=true;}
     });
   }
-  var links=[].slice.call(d.querySelectorAll(".nav__link"));
-  if(links.length&&"IntersectionObserver" in window){
-    var nav=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(!e.isIntersecting)return;
-        links.forEach(function(a){
-          if(a.getAttribute("href")==="#"+e.target.id)a.setAttribute("aria-current","true");
-          else a.removeAttribute("aria-current");
-        });
-      });
-    },{rootMargin:"-45% 0px -50% 0px"});
-    links.forEach(function(a){var el=d.getElementById(a.getAttribute("href").slice(1)); if(el)nav.observe(el);});
+
+  // --- theme ---
+  var themeBtn=d.getElementById("theme-toggle");
+  if(themeBtn){
+    themeBtn.addEventListener("click",function(){
+      var root=d.documentElement;
+      var current=root.getAttribute("data-theme")||
+        (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+      var next=current==="dark"?"light":"dark";
+      root.setAttribute("data-theme",next);
+      try{localStorage.setItem("monakes-theme",next);}catch(e){}
+    });
   }
 })();`
 
-export function Enhancements(_: { content: SiteContent }) {
+export function Enhancements() {
   return <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
 }

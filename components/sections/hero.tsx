@@ -1,22 +1,21 @@
 import type { CSSProperties } from "react"
-import type { SiteContent } from "@/lib/content/types"
+import { Arrow } from "@/components/primitives"
+import { site } from "@/lib/content/site"
 
-export function Hero({ content }: { content: SiteContent }) {
-  const { hero } = content
+export function Hero() {
+  const { hero } = site
   return (
-    <section className="hero" aria-labelledby="hero-heading">
+    <section className="section hero" id="top">
       <div className="wrap">
-        <p className="meta reveal">{hero.eyebrow}</p>
+        <p className="meta hero__eyebrow reveal">{hero.eyebrow}</p>
 
-        <h1 className="h1 measure reveal" id="hero-heading" style={{ "--i": 1 } as CSSProperties}>
-          {hero.headline.map((line, i) => (
-            <span key={line} style={{ display: "block" }}>
-              {line}
-            </span>
+        <h1 className="h1 reveal" style={{ "--i": 1 } as CSSProperties}>
+          {hero.headline.map((line) => (
+            <span key={line}>{line}</span>
           ))}
         </h1>
 
-        <p className="hero__lede lede measure muted reveal" style={{ "--i": 2 } as CSSProperties}>
+        <p className="lede hero__lede reveal" style={{ "--i": 2 } as CSSProperties}>
           {hero.lede}
         </p>
 
@@ -29,21 +28,16 @@ export function Hero({ content }: { content: SiteContent }) {
               {...(cta.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {cta.label}
+              {i === 0 ? <Arrow /> : null}
             </a>
           ))}
         </div>
-      </div>
 
-      <div className="wrap" style={{ marginTop: "clamp(56px, 7vw, 96px)" }}>
-        <hr className="rule" />
-        <ul className="strip meta">
-          {hero.strip.map((item, i) => (
-            <li key={item} className="reveal" style={{ "--i": i } as CSSProperties}>
-              {item}
-            </li>
+        <ul className="strip reveal">
+          {hero.strip.map((item) => (
+            <li key={item}>{item}</li>
           ))}
         </ul>
-        <hr className="rule" />
       </div>
     </section>
   )

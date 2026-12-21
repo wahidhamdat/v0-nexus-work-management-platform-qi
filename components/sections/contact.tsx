@@ -1,34 +1,40 @@
 import type { CSSProperties } from "react"
-import { Label } from "@/components/primitives"
-import type { SiteContent } from "@/lib/content/types"
+import { Arrow, Label } from "@/components/primitives"
+import { site } from "@/lib/content/site"
 
-export function Contact({ content }: { content: SiteContent }) {
-  const { contact } = content
+export function Contact() {
+  const { contact } = site
   return (
-    <section className="section" id="contact" aria-labelledby="contact-heading">
-      <div className="wrap">
-        <div className="section-head reveal">
+    <section className="section section--panel" id="contact" aria-labelledby="contact-heading">
+      <div className="wrap contact">
+        <div className="reveal">
           <Label>{contact.label}</Label>
-          <h2 className="visually-hidden" id="contact-heading">
-            {contact.label}
+          <h2 className="h2" id="contact-heading" style={{ marginTop: 20 }}>
+            {contact.heading}
           </h2>
+          <p className="measure" style={{ marginTop: 24 }}>
+            {contact.body}
+          </p>
+          <p style={{ marginTop: 32 }}>
+            <a className="btn btn--seal" href={contact.cta.href} target="_blank" rel="noopener noreferrer">
+              {contact.cta.label}
+              <Arrow />
+            </a>
+          </p>
         </div>
 
-        <div className="columns">
-          {contact.columns.map((column, i) => (
-            <div key={column.title} className="column reveal" style={{ "--i": i } as CSSProperties}>
-              <h3 className="h3">{column.title}</h3>
-              <p className="column__body muted">{column.body}</p>
-              <p className="column__cta">
-                <a
-                  className="btn btn--ghost"
-                  href={column.cta.href}
-                  {...(column.cta.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  {column.cta.label}
-                </a>
+        <div className="contact__details">
+          {contact.details.map((detail, i) => (
+            <div key={detail.label} className="contact__detail reveal" style={{ "--i": i } as CSSProperties}>
+              <p className="meta">{detail.label}</p>
+              <p className="contact__value">
+                {"href" in detail && detail.href ? (
+                  <a className="link" href={detail.href}>
+                    {detail.value}
+                  </a>
+                ) : (
+                  detail.value
+                )}
               </p>
             </div>
           ))}

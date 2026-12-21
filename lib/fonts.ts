@@ -24,5 +24,4 @@ const mono = IBM_Plex_Mono({
   preload: false,
 })
 
-/** Imported only by the English layout, so the Arabic family is never fetched here. */
-export const latinVars = `${display.variable} ${body.variable} ${mono.variable}`
+export const fontVars = `${display.variable} ${body.variable} ${mono.variable}`

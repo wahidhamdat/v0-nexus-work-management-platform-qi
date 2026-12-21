@@ -1,18 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
-  async rewrites() {
-    return {
-      // Serve the new homepage (public/home/index.html) at "/", ahead of the app route.
-      beforeFiles: [{ source: "/", destination: "/home/index.html" }],
-    }
-  },
   async redirects() {
+    // One page now. Every route the site has ever published lands on it.
     return [
+      { source: "/ar", destination: "/", permanent: true },
       { source: "/procurement", destination: "/", permanent: true },
       { source: "/pharma", destination: "/", permanent: true },
       { source: "/shield", destination: "/", permanent: true },
       { source: "/claims", destination: "/", permanent: true },
+      { source: "/home/index.html", destination: "/", permanent: true },
     ]
   },
 }

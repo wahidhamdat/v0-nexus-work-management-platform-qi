@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
-export const alt = "Monakes — tender evaluation that produces a defensible record"
+export const alt = "Monakes — a closing desk for sales teams and agencies"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -36,31 +36,23 @@ export default async function Image() {
           <div
             style={{
               fontFamily: "Serif",
-              fontSize: 62,
-              lineHeight: 1.08,
-              letterSpacing: -1.2,
+              fontSize: 64,
+              lineHeight: 1.06,
+              letterSpacing: -1.3,
               color: "#0E1116",
-              maxWidth: 880,
+              maxWidth: 900,
               display: "flex",
               flexDirection: "column",
             }}
           >
-            <span>The decision was sound.</span>
-            <span>Three years later, the record has to prove it.</span>
+            <span>You are not short of pipeline.</span>
+            <span style={{ color: "#8A1538" }}>You are short of closers.</span>
           </div>
           <div style={{ width: 96, height: 2, background: "#8A1538", marginTop: 36 }} />
         </div>
 
-        <div
-          style={{
-            fontFamily: "Mono",
-            fontSize: 17,
-            letterSpacing: 1.6,
-            color: "#5A616B",
-            display: "flex",
-          }}
-        >
-          CONTEMPORANEOUS RECORDS FOR PUBLIC PROCUREMENT · MONAKES.COM
+        <div style={{ fontFamily: "Mono", fontSize: 17, letterSpacing: 1.6, color: "#5A616B", display: "flex" }}>
+          A CLOSING DESK · EDUCATION CITY, DOHA · MONAKES.COM
         </div>
       </div>
     ),

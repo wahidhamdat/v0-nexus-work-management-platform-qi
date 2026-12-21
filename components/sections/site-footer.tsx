@@ -1,21 +1,26 @@
-import type { SiteContent } from "@/lib/content/types"
+import { site } from "@/lib/content/site"
 
-export function SiteFooter({ content }: { content: SiteContent }) {
-  const { footer } = content
+export function SiteFooter() {
+  const { footer } = site
   return (
     <footer className="footer">
       <div className="wrap">
-        <p className="meta">{footer.entity}</p>
-        <div className="footer__row muted" style={{ marginTop: 12, fontSize: 15 }}>
-          <span>{footer.address}</span>
-          <span>{footer.status}</span>
-          <a className="link" href={`mailto:${footer.email}`}>
-            {footer.email}
-          </a>
+        <div className="footer__row">
+          <span className="nav__brand" aria-hidden="true">
+            <span className="nav__mark" />
+            {site.brand}
+          </span>
+          <span className="meta">{footer.address}</span>
+          <span className="meta">
+            <a className="link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </span>
         </div>
-        <p className="meta" style={{ marginTop: 24 }}>
-          {footer.rights}
-        </p>
+        <div className="footer__row">
+          <span className="meta">{footer.legal}</span>
+          <span className="meta">{footer.rights}</span>
+        </div>
       </div>
     </footer>
   )

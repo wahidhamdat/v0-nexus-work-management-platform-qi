@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { latinVars } from "@/lib/fonts/latin"
-import { JS_FLAG } from "@/lib/fonts/flag"
-import "../globals.css"
+import { BOOT } from "@/lib/boot"
+import { fontVars } from "@/lib/fonts"
+import "./globals.css"
 
-const TITLE = "Monakes — Tender Evaluation That Produces a Defensible Record"
+const TITLE = "Monakes — A Closing Desk for Sales Teams and Agencies"
 const DESCRIPTION =
-  "Monakes gives governments and large enterprises AI-powered tender evaluation that produces a complete, contemporaneous record: every score timestamped at creation, attributed to its evaluator, locked against retroactive edit, and traced to the clause it came from."
+  "Monakes is a closing desk. We work inside your sales department or your agency — your CRM, your pricing, your name on the email — and take deals from the booked meeting to the signature. Education City, Doha, Qatar."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://monakes.com/"),
@@ -17,21 +17,18 @@ export const metadata: Metadata = {
   creator: "Monakes",
   publisher: "Monakes",
   keywords: [
-    "tender evaluation",
-    "public procurement",
-    "contemporaneous record",
-    "evidentiary record",
-    "procurement audit trail",
-    "arbitration evidence",
-    "bid protest defence",
-    "sovereign deployment",
+    "closing desk",
+    "outsourced closing",
+    "embedded sales closers",
+    "white label closing for agencies",
+    "sales closers Qatar",
+    "B2B sales closing service",
+    "close rate",
+    "Doha",
     "Monakes",
   ],
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: {
-    canonical: "https://monakes.com/",
-    languages: { en: "https://monakes.com/", ar: "https://monakes.com/ar/" },
-  },
+  alternates: { canonical: "https://monakes.com/" },
   robots: {
     index: true,
     follow: true,
@@ -46,19 +43,22 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
-  category: "technology",
+  category: "business",
 }
 
 export const viewport: Viewport = {
-  themeColor: "#8A1538",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FBFBFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0C0F" },
+  ],
+  colorScheme: "light dark",
 }
 
-export default function EnglishLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={latinVars}>
+    <html lang="en" dir="ltr" className={fontVars}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
       </head>
