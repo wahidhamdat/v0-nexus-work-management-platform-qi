@@ -1,27 +1,23 @@
-import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google"
+import { Schibsted_Grotesk, Spectral } from "next/font/google"
 
-const display = Source_Serif_4({
+// The design uses exactly two families: Schibsted Grotesk for everything, and
+// Spectral 300 for the founder's pull quote. Both are variable-weight on
+// Google Fonts, so one file per family covers the range the page asks for.
+const body = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-display",
-  display: "swap",
-})
-
-const body = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 })
 
-const mono = IBM_Plex_Mono({
+const quote = Spectral({
   subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-mono",
+  weight: ["300"],
+  variable: "--font-quote",
   display: "swap",
-  // Only small labels use mono; preloading it competes with the CSS and the
-  // display face for bandwidth on the critical path.
+  // One blockquote uses it, far below the fold; preloading it competes with
+  // the body face on the critical path.
   preload: false,
 })
 
-export const fontVars = `${display.variable} ${body.variable} ${mono.variable}`
+export const fontVars = `${body.variable} ${quote.variable}`

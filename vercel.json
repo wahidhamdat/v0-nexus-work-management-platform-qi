@@ -1,16 +1,5 @@
 {
   "buildCommand": "pnpm run build",
   "installCommand": "pnpm install --no-frozen-lockfile",
-  "framework": "nextjs",
-  "routes": [
-    { "src": "/maintenance.html", "dest": "/maintenance.html" },
-    { "src": "/icon.svg", "dest": "/icon.svg" },
-    { "src": "/apple-icon.png", "dest": "/apple-icon.png" },
-    {
-      "src": "/(.*)",
-      "status": 503,
-      "headers": { "Retry-After": "3600", "Cache-Control": "no-store" },
-      "dest": "/maintenance.html"
-    }
-  ]
+  "framework": "nextjs"
 }

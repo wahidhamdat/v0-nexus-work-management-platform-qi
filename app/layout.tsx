@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { BOOT } from "@/lib/boot"
 import { fontVars } from "@/lib/fonts"
+import { site } from "@/lib/content/site"
 import "./globals.css"
 
-const TITLE = "Monakes — A Closing Desk for Sales Teams and Agencies"
+const TITLE = "Monakes | AI that removes what slows your business down"
 const DESCRIPTION =
-  "Monakes is a closing desk. We work inside your sales department or your agency — your CRM, your pricing, your name on the email — and take deals from the booked meeting to the signature. Education City, Doha, Qatar."
+  "Monakes builds practical AI systems for established companies. We start with one painful task, deliver in 14 days, and remove your next constraint after that."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://monakes.com/"),
@@ -17,14 +17,14 @@ export const metadata: Metadata = {
   creator: "Monakes",
   publisher: "Monakes",
   keywords: [
-    "closing desk",
-    "outsourced closing",
-    "embedded sales closers",
-    "white label closing for agencies",
-    "sales closers Qatar",
-    "B2B sales closing service",
-    "close rate",
-    "Doha",
+    "AI consultancy",
+    "AI systems for business",
+    "AI automation for established companies",
+    "board pack automation",
+    "proposal automation",
+    "private AI assistant",
+    "AI operating partner",
+    "AI agency London",
     "Monakes",
   ],
   formatDetection: { email: false, address: false, telephone: false },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     url: "https://monakes.com/",
     siteName: "Monakes",
     title: TITLE,
@@ -47,20 +47,70 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBFBFC" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0C0F" },
+  themeColor: "#F7F6F2",
+  colorScheme: "light",
+}
+
+/**
+ * Organization plus the four questions the page already answers. The FAQ block
+ * mirrors the visible copy exactly — a mismatch between the two is what gets
+ * rich results withdrawn.
+ */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://monakes.com/#organization",
+      name: "Monakes",
+      legalName: "MONAKESAI LIMITED",
+      url: "https://monakes.com/",
+      email: site.email,
+      description: DESCRIPTION,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Office 17207, 182-184 High Street North, East Ham",
+        addressLocality: "London",
+        postalCode: "E6 2JA",
+        addressCountry: "GB",
+      },
+      areaServed: [
+        { "@type": "Place", name: "United Kingdom" },
+        { "@type": "Place", name: "Europe" },
+        { "@type": "Place", name: "Gulf Cooperation Council" },
+        { "@type": "Place", name: "Turkey" },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://monakes.com/#website",
+      url: "https://monakes.com/",
+      name: "Monakes",
+      inLanguage: "en-GB",
+      publisher: { "@id": "https://monakes.com/#organization" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://monakes.com/#faq",
+      mainEntity: site.faq.items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
   ],
-  colorScheme: "light dark",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={fontVars}>
+    <html lang="en-GB" dir="ltr" className={fontVars}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </head>
       <body>
         {children}
